@@ -122,7 +122,10 @@ stopwaitsecs=3600
 stdout_logfile=/var/log/prumo-horizon.log
 
 [program:prumo-next]
-command=npm start
+# Next direto (não npm start): o npm não repassa o sinal de parada e o next-server ficava órfão na porta.
+command=$APP/frontend/node_modules/.bin/next start --port 5173
+stopasgroup=true
+killasgroup=true
 directory=$APP/frontend
 user=prumo
 environment=NODE_ENV="production"
