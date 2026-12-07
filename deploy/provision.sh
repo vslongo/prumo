@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prepara um VPS Ubuntu 24.04 novo para o Prumo, sem Forge. Rodar UMA vez, como root:
-#   bash provision.sh app.seudominio.com.br voce@email.com
+#   bash provision.sh app.seudominio.com.br   (sem domínio: app.1-2-3-4.sslip.io)
 # O que faz: pacotes (PHP 8.3, Postgres 16, Redis, Node 22, nginx), usuário `prumo`, firewall,
 # SSH só por chave, banco, .env de produção, Horizon e Next no supervisor, cron do scheduler,
 # nginx e HTTPS. No fim roda o deploy.sh. Segredos de terceiros (R2, e-mail, Sentry) você
@@ -8,8 +8,9 @@
 # ponytail: tudo num servidor só; separar banco quando houver dezenas de oficinas.
 set -euo pipefail
 
-DOMAIN="${1:?uso: bash provision.sh <dominio> <email-para-o-certificado>}"
-CERT_EMAIL="${2:?uso: bash provision.sh <dominio> <email-para-o-certificado>}"
+DOMAIN="${1:?uso: bash provision.sh <dominio> [email-para-avisos-do-certificado]}"
+# Sem domínio ainda? Use <ip-com-traços>.sslip.io (ex.: app.1-2-3-4.sslip.io).
+CERT_EMAIL="${2:-}"
 REPO="git@github.com:vslongo/prumo.git"
 BRANCH="main"
 APP=/home/prumo/app
@@ -172,10 +173,11 @@ sudo -u prumo bash "$APP/deploy/deploy.sh"
 
 echo "== HTTPS"
 if [ "$(getent ahostsv4 "$DOMAIN" | awk 'NR==1{print $1}')" = "$(curl -4fsS https://ifconfig.me)" ]; then
-  certbot --nginx -n --agree-tos -m "$CERT_EMAIL" -d "$DOMAIN" --redirect
+  if [ -n "$CERT_EMAIL" ]; then who=(-m "$CERT_EMAIL"); else who=(--register-unsafely-without-email); fi
+  certbot --nginx -n --agree-tos "${who[@]}" -d "$DOMAIN" --redirect
 else
   echo "AVISO: $DOMAIN ainda não aponta para este IP (ou está com proxy laranja do Cloudflare)."
-  echo "Depois do DNS: certbot --nginx -n --agree-tos -m $CERT_EMAIL -d $DOMAIN --redirect"
+  echo "Depois do DNS: rode de novo a parte de HTTPS (certbot --nginx -d $DOMAIN --redirect)"
 fi
 
 cat <<EOF

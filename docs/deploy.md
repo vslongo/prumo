@@ -9,7 +9,7 @@ Para o piloto, o servidor é um VPS Ubuntu 24.04 sem Forge (Contabo Cloud VPS 4)
 
 1. No seu PC, mande sua chave SSH para o root: `type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh root@IP "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"`.
 2. No DNS, aponte `app.seudominio.com.br` para o IP com a **nuvem cinza** do Cloudflare (sem proxy), para o certificado sair.
-3. Copie o script (o repositório é privado): `scp deploy/provision.sh root@IP:` e, no servidor, rode `bash provision.sh app.seudominio.com.br seu@email`. No meio ele mostra uma chave para você cadastrar como Deploy key no GitHub.
+3. Copie o script (o repositório é privado): `scp deploy/provision.sh root@IP:` e, no servidor, rode `bash provision.sh app.seudominio.com.br` (sem domínio ainda: `app.<ip-com-traços>.sslip.io`). No meio ele mostra uma chave para você cadastrar como Deploy key no GitHub.
 4. Preencha os segredos do item 3 deste guia em `/home/prumo/app/backend/.env` e rode `sudo -u prumo bash /home/prumo/app/deploy/deploy.sh`.
 5. Depois do HTTPS, ligue a nuvem laranja do Cloudflare com SSL em **Full (strict)**.
 
