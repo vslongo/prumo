@@ -4,6 +4,17 @@ Passo a passo para subir num VPS com Laravel Forge. O que o código já entrega 
 
 Tudo num domínio só (ex.: `app.seudominio.com.br`): o cookie de sessão do Sanctum precisa da mesma origem para o app e a API.
 
+## Atalho sem Forge (piloto)
+Para o piloto, o servidor é um VPS Ubuntu 24.04 sem Forge (Contabo Cloud VPS 4). Os itens 1, 2 e 4 abaixo estão em `deploy/provision.sh`:
+
+1. No seu PC, mande sua chave SSH para o root: `type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh root@IP "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"`.
+2. No DNS, aponte `app.seudominio.com.br` para o IP com a **nuvem cinza** do Cloudflare (sem proxy), para o certificado sair.
+3. Copie o script (o repositório é privado): `scp deploy/provision.sh root@IP:` e, no servidor, rode `bash provision.sh app.seudominio.com.br seu@email`. No meio ele mostra uma chave para você cadastrar como Deploy key no GitHub.
+4. Preencha os segredos do item 3 deste guia em `/home/prumo/app/backend/.env` e rode `sudo -u prumo bash /home/prumo/app/deploy/deploy.sh`.
+5. Depois do HTTPS, ligue a nuvem laranja do Cloudflare com SSL em **Full (strict)**.
+
+Próximos deploys: `ssh prumo@IP` e `bash ~/app/deploy/deploy.sh`.
+
 ## 1. Servidor
 - VPS Ubuntu LTS com **4 GB de RAM ou mais**, de preferência em São Paulo.
 - No Forge: servidor do tipo "App Server" com **PHP 8.3, PostgreSQL 16, Redis e Node 22+**. Em provedor sem integração, use "Custom VPS".
