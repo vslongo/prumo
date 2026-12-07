@@ -24,4 +24,15 @@ final class ServiceTypePolicy
     {
         return $this->create($user) && $serviceType->tenant_id === $user->tenant_id;
     }
+
+    public function delete(User $user, ServiceType $serviceType): bool
+    {
+        return $this->update($user, $serviceType);
+    }
+
+    /** Ocultar, mostrar e personalizar valem para tipos padrão (ADR 0011). */
+    public function customize(User $user, ServiceType $serviceType): bool
+    {
+        return $this->create($user) && $serviceType->isSystemDefault();
+    }
 }

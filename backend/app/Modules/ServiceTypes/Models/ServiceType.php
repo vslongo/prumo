@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -20,6 +21,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $name
  * @property list<array<string, mixed>> $fields_schema
  * @property int $default_price_cents
+ * @property-read bool|null $is_hidden só com ListServiceTypes (withExists)
  */
 #[UseFactory(ServiceTypeFactory::class)]
 final class ServiceType extends Model
@@ -39,6 +41,16 @@ final class ServiceType extends Model
     public function isSystemDefault(): bool
     {
         return $this->tenant_id === null;
+    }
+
+    /**
+     * Marca de "oculto" da oficina atual (o global scope do HiddenServiceType filtra pelo tenant).
+     *
+     * @return HasOne<HiddenServiceType, $this>
+     */
+    public function hiddenEntry(): HasOne
+    {
+        return $this->hasOne(HiddenServiceType::class);
     }
 
     protected function casts(): array
