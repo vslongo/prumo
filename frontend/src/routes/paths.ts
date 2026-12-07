@@ -69,9 +69,12 @@ export const ENDPOINTS = () => ({
     close: (id: RouteId) => `/api/service-orders/${segment(id)}/close`, // POST
   },
   ServiceTypes: {
-    list: '/api/service-types', // GET
+    list: '/api/service-types', // GET (?with_hidden=1 inclui padrões ocultos)
     create: '/api/service-types', // POST
     update: (id: RouteId) => `/api/service-types/${segment(id)}`, // PUT ou PATCH
+    remove: (id: RouteId) => `/api/service-types/${segment(id)}`, // DELETE
+    customize: (id: RouteId) => `/api/service-types/${segment(id)}/customize`, // POST
+    hide: (id: RouteId) => `/api/service-types/${segment(id)}/hide`, // POST oculta, DELETE mostra
   },
   Messaging: {
     // Callback interno do worker: exige assinatura VerifyWorkerSignature.

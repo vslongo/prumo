@@ -20,6 +20,8 @@ final class ServiceTypeResource extends JsonResource
             'fields_schema' => $this->fields_schema,
             'default_price_cents' => $this->default_price_cents,
             'is_system_default' => $this->isSystemDefault(),
+            // Só vem com ListServiceTypes; fora dele (create/update) o tipo está visível.
+            'is_hidden' => (bool) ($this->is_hidden ?? false),
         ];
     }
 }

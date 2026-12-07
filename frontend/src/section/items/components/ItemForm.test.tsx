@@ -16,6 +16,7 @@ const types: ServiceType[] = [
     id: 'st1',
     name: 'Troca de óleo',
     default_price_cents: 8000,
+    is_hidden: false,
     is_system_default: true,
     fields_schema: [
       { key: 'oil_brand', label: 'Marca do óleo', type: 'text', required: true },
