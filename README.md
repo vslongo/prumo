@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/React_19-0e5a4f?style=for-the-badge&logo=react&logoColor=white" />
   <img src="https://img.shields.io/badge/PostgreSQL_16-0e5a4f?style=for-the-badge&logo=postgresql&logoColor=white" />
   <img src="https://img.shields.io/badge/WhatsApp_Cloud_API-0e5a4f?style=for-the-badge&logo=whatsapp&logoColor=white" />
-  <img src="https://img.shields.io/badge/fase-core-e8690c?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/status-conclu%C3%ADdo-e8690c?style=for-the-badge" />
 </p>
 
 <p align="center">
@@ -36,9 +36,9 @@ Este README explica, sem enrolação, **o que é o projeto** e **como colocar el
 
 ---
 
-## O que o sistema faz (por enquanto)
+## O que o sistema faz
 
-Estamos construindo só o **core** primeiro. Hoje ele faz duas coisas:
+O projeto está **concluído**. São dois jeitos de abrir uma OS:
 
 1. **Orçamento → aprovação → OS**
    O técnico monta o orçamento pelo celular e manda o link pro cliente (WhatsApp).
@@ -48,7 +48,17 @@ Estamos construindo só o **core** primeiro. Hoje ele faz duas coisas:
    Para quando o cliente chega e já quer fazer o serviço, sem orçamento.
 
 A OS é o coração de tudo: cliente, veículo, itens, valores e qual técnico fez cada coisa.
-Estoque, nota fiscal, lembretes etc. ficam para depois.
+
+Em volta disso, o sistema também tem:
+
+- **Tipos de serviço** com campos próprios (troca de óleo pede marca e viscosidade, por exemplo), que cada oficina personaliza.
+- **Fotos** nos itens do orçamento e da OS, enviadas em segundo plano.
+- **WhatsApp oficial** para o link do orçamento e o aviso de OS pronta.
+- **Equipe** com convites e papéis (dono, administrador, técnico e balcão) e verificação em duas etapas para o dono.
+- **Assinatura do SaaS** pelo Asaas, com três planos e 14 dias de teste.
+- **LGPD**: exportar e anonimizar os dados de um cliente.
+
+Estoque, nota fiscal e lembretes não fazem parte desta versão.
 
 ---
 
